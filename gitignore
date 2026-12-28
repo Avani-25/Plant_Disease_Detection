@@ -1,0 +1,24 @@
+# virtual environments
+venv/
+
+# dataset (too large for GitHub)
+data/
+
+# models: keep only the one the app uses
+models/*.keras
+!models/vgg16.keras
+models/backup_baseline/
+
+# zips
+*.zip
+
+# cache and notebook checkpoints
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# local settings and secrets
+.vscode/
+.env
+.streamlit/secrets.toml
+
