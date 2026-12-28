@@ -4,17 +4,20 @@ A deep learning web app that detects diseases in pepper, potato and tomato leave
 
 **Live app:** _link to be added after deployment_
 
-## Features
+---
+## 📌Features
 - Upload a leaf image and get an instant prediction
 - Confidence score and top 3 predictions
 - Grad-CAM heatmap showing where the model looked
 - Suggested action for each disease
 - Warning for low-confidence predictions
 
-## Dataset
+---
+## 📂Dataset
 [PlantVillage (emmarex version)](https://www.kaggle.com/datasets/emmarex/plantdisease): 20,638 images in 15 classes, split 70% training, 15% validation and 15% test.
 
-## Results (test set)
+---
+## 📃Results (test set)
 
 | Model | Accuracy | F1-score (macro) |
 |---|---|---|
@@ -23,7 +26,8 @@ A deep learning web app that detects diseases in pepper, potato and tomato leave
 | EfficientNetB0 | 91.96% | 91.78% |
 | Baseline CNN | 91.93% | 91.06% |
 
-## Project structure
+---
+## ⚙Project structure
 ```
 app/app.py          Streamlit application
 src/                Data loading, preprocessing, Grad-CAM, recommendations
@@ -33,7 +37,8 @@ outputs/            Charts, reports and results
 requirements.txt    Dependencies
 ```
 
-## Run locally
+---
+## 💻Run locally
 ```bash
 git clone https://github.com/YOUR-USERNAME/plant-disease-detection.git
 cd plant-disease-detection
@@ -44,16 +49,27 @@ pip install -r requirements.txt
 streamlit run app/app.py
 ```
 
-## Retrain the models
+---
+## 🖨Retrain the models
 1. Download the dataset and place it in `data/PlantVillage/`.
 2. Run notebooks `01` to `03` locally.
 3. Run `04_colab.ipynb` on Google Colab with a GPU.
 4. Run notebooks `05` and `06` locally.
 
-## Tech stack
+---
+## 📑Project Report
+
+
+---
+## 📽Project Demo
+
+
+---
+## 🛠Tech stack
 Python, TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, Streamlit
 
-## Limitations
+---
+## ⬇Limitations
 - Recognizes only pepper, potato and tomato leaves
 - Trained on images with controlled backgrounds, so field photos may be less accurate
 - Treatment suggestions are general guidance; consult a local agriculture expert
