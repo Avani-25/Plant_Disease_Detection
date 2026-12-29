@@ -1,5 +1,6 @@
 tensorflow
-numpy
+keras==3.16.0
+numpy<2.6
 pandas
 matplotlib
 seaborn
@@ -7,5 +8,4 @@ scikit-learn
 pillow
 streamlit
 ipykernel
-
 
