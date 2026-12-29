@@ -11,7 +11,7 @@ from preprocess_layer import Preprocess
 from gradcam import predict_with_gradcam, overlay
 
 # Right-click vgg16.keras on your GitHub Release page > Copy link address
-MODEL_URL = "https://github.com/Avani-25/Plant_Disease_Detection/releases/tag/v8"
+MODEL_URL = "https://github.com/Avani-25/Plant_Disease_Detection/releases/download/v8/vgg16.keras"
 MODEL_PATH = ROOT / "models" / "vgg16.keras"
 
 st.set_page_config(page_title="Plant Disease Detector", page_icon="🌿")
