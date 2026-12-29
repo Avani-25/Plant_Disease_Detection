@@ -1,4 +1,4 @@
-import sys, json, time
+import sys, json, time, urllib.request
 from pathlib import Path
 import streamlit as st
 import numpy as np
@@ -10,12 +10,24 @@ sys.path.append(str(ROOT / "src"))
 from preprocess_layer import Preprocess
 from gradcam import predict_with_gradcam, overlay
 
+# Right-click vgg16.keras on your GitHub Release page > Copy link address
+MODEL_URL = "PASTE_THE_VGG16_LINK_HERE"
+MODEL_PATH = ROOT / "models" / "vgg16.keras"
+
 st.set_page_config(page_title="Plant Disease Detector", page_icon="🌿")
 
-@st.cache_resource
+def download_model():
+    if MODEL_PATH.exists() and MODEL_PATH.stat().st_size > 10_000_000:
+        return
+    MODEL_PATH.parent.mkdir(exist_ok=True)
+    temp = MODEL_PATH.with_suffix(".part")
+    urllib.request.urlretrieve(MODEL_URL, temp)
+    temp.replace(MODEL_PATH)
+
+@st.cache_resource(show_spinner="Loading model (first start takes a few minutes)...")
 def load_resources():
-    best = json.loads((ROOT / "models" / "best_model.json").read_text())["best_model"]
-    model = tf.keras.models.load_model(ROOT / "models" / f"{best}.keras", compile=False)
+    download_model()
+    model = tf.keras.models.load_model(MODEL_PATH, compile=False)
     names = json.loads((ROOT / "models" / "class_names.json").read_text())
     advice = json.loads((ROOT / "src" / "recommendations.json").read_text())
     return model, names, advice
@@ -69,5 +81,3 @@ if file:
 
     st.caption(f"Prediction and heatmap time: {elapsed:.2f} s. "
                "General guidance only: check with a local agriculture officer before spraying.")
-
-    
