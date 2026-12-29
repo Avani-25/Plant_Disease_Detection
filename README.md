@@ -2,7 +2,7 @@
 
 A deep learning web app that detects diseases in pepper, potato and tomato leaves. It shows the prediction, confidence score, Grad-CAM heatmap and suggested action.
 
-**Live app:** _link to be added after deployment_
+**Live app:** "https://plantdiseasedetection-ed7nemuah9taphryezvesy.streamlit.app/"
 
 ---
 ## 📌Features
